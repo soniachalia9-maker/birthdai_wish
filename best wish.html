@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sonia!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafcc, #ffc8dd);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        /* Card styling */
+        .card {
+            background-color: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Header with name */
+        .header {
+            background: linear-gradient(90deg, #cdb4db, #a2d2ff);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .name-highlight {
+            color: #ff006e;
+            font-weight: bold;
+            font-size: 3.2rem;
+            text-shadow: 3px 3px 0 #ffafcc;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Balloons */
+        .balloons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .balloon {
+            width: 70px;
+            height: 90px;
+            border-radius: 50%;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .balloon:after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background-color: #888;
+        }
+        
+        .balloon1 { background-color: #ff006e; animation-delay: 0s; }
+        .balloon2 { background-color: #8338ec; animation-delay: 0.5s; }
+        .balloon3 { background-color: #3a86ff; animation-delay: 1s; }
+        .balloon4 { background-color: #ffbe0b; animation-delay: 1.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-25px) rotate(2deg); }
+        }
+        
+        /* Birthday message */
+        .message-box {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+            border-left: 8px solid #ff006e;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .message-box p {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .message-box .signature {
+            text-align: right;
+            font-style: italic;
+            color: #8338ec;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+        
+        /* Video Section */
+        .video-section {
+            background: linear-gradient(135deg, #ffd166, #ffbe0b);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 3px solid #ff9e00;
+        }
+        
+        .video-section h2 {
+            color: #8338ec;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            background: #000;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #ffbe0b);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .video-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        .video-placeholder h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .video-placeholder p {
+            font-size: 1rem;
+            opacity: 0.9;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .video-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            min-width: 150px;
+            justify-content: center;
+        }
+        
+        .video-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-video-play {
+            background: linear-gradient(90deg, #ff006e, #ff5e9a);
+            color: white;
+        }
+        
+        .btn-video-pause {
+            background: linear-gradient(90deg, #3a86ff, #6ba2ff);
+            color: white;
+        }
+        
+        .btn-video-fullscreen {
+            background: linear-gradient(90deg, #06d6a0, #0cb48a);
+            color: white;
+        }
+        
+        /* Voice section */
+        .voice-section {
+            background: linear-gradient(135deg, #e0fbfc, #a2d2ff);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 25px;
+            border: 3px solid #3a86ff;
+        }
+        
+        .voice-section h2 {
+            color: #3a86ff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            justify-content: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-play {
+            background: linear-gradient(90deg, #ff006e, #ff5e9a);
+            color: white;
+        }
+        
+        .btn-pause {
+            background: linear-gradient(90deg, #3a86ff, #6ba2ff);
+            color: white;
+        }
+        
+        .btn-wish {
+            background: linear-gradient(90deg, #ffbe0b, #ffd166);
+            color: #333;
+        }
+        
+        /* Voice controls */
+        .voice-controls {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            justify-content: space-between;
+        }
+        
+        .control-label {
+            font-weight: bold;
+            color: #3a86ff;
+            width: 120px;
+            text-align: left;
+        }
+        
+        .slider-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 10px;
+            background: linear-gradient(90deg, #ff006e, #3a86ff);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border-radius: 50%;
+            border: 3px solid #3a86ff;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slider-value {
+            font-weight: bold;
+            color: #ff006e;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        /* Status display */
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+            text-align: center;
+        }
+        
+        .speaking {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        
+        .paused {
+            background-color: #fff3cd;
+            color: #856404;
+            display: block;
+        }
+        
+        .stopped {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        
+        .video-status {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            display: block;
+        }
+        
+        /* Cake */
+        .cake-container {
+            margin: 20px 0;
+            font-size: 5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Upload video section */
+        .upload-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+        }
+        
+        .upload-btn {
+            padding: 12px 25px;
+            background: linear-gradient(90deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Video message options */
+        .video-message-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .video-message-btn {
+            padding: 10px 15px;
+            background-color: #cdb4db;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .video-message-btn:hover {
+            background-color: #a2d2ff;
+            transform: translateY(-3px);
+        }
+        
+        .video-message-btn.active {
+            background-color: #ff006e;
+        }
+        
+        /* Video overlay message */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.5s;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .video-overlay.show {
+            opacity: 1;
+        }
+        
+        .video-overlay h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ffd166;
+        }
+        
+        .video-overlay p {
+            font-size: 1.2rem;
+            max-width: 80%;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .name-highlight {
+                font-size: 2.5rem;
+            }
+            
+            .balloon {
+                width: 50px;
+                height: 70px;
+            }
+            
+            .btn, .video-btn {
+                min-width: 100%;
+                padding: 12px 20px;
+            }
+            
+            .message-box {
+                padding: 15px;
+            }
+            
+            .message-box p {
+                font-size: 1rem;
+            }
+            
+            .control-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .slider-container {
+                width: 100%;
+            }
+            
+            .video-placeholder {
+                height: 250px;
+            }
+            
+            .video-placeholder i {
+                font-size: 3rem;
+            }
+            
+            .video-placeholder h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Header with name -->
+            <div class="header">
+                <h1>Happy Birthday</h1>
+                <div class="name-highlight">Sonia!</div>
+                <p>Wishing you the most wonderful day filled with joy and happiness!</p>
+            </div>
+            
+            <!-- Balloons -->
+            <div class="balloons">
+                <div class="balloon balloon1"></div>
+                <div class="balloon balloon2"></div>
+                <div class="balloon balloon3"></div>
+                <div class="balloon balloon4"></div>
+            </div>
+            
+            <!-- Cake -->
+            <div class="cake-container">🎂</div>
+            
+            <!-- Birthday Message -->
+            <div class="message-box">
+                <p>Dear <strong>Sonia</strong>,</p>
+                <p>On your special day, I want you to know how amazing you are! You bring so much light, joy, and positivity into the lives of everyone around you.</p>
+                <p>May this birthday be the beginning of a year filled with good luck, health, and success. May all your dreams come true and may you achieve everything you set your mind to.</p>
+                <p>You deserve the absolute best, not just today but every day. Enjoy your special day to the fullest!</p>
+                <p class="signature">With lots of love ❤️</p>
+            </div>
+            
+            <!-- Video Section -->
+            <div class="video-section">
+                <h2><i class="fas fa-video"></i> Birthday Video Message</h2>
+                <p>Watch a special birthday video message for Sonia!</p>
+                
+                <!-- Video Container -->
+                <div class="video-container">
+                    <div class="video-placeholder" id="videoPlaceholder">
+                        <i class="fas fa-birthday-cake"></i>
+                        <h3>Happy Birthday Sonia!</h3>
+                        <p>Click play to watch your special birthday video message</p>
+                    </div>
+                    <div class="video-overlay" id="videoOverlay">
+                        <h3>Happy Birthday Sonia! 🎉</h3>
+                        <p>Wishing you a day filled with joy, laughter, and beautiful moments. May all your dreams come true!</p>
+                        <p style="margin-top: 20px; font-size: 1rem; color: #ffd166;">This is a simulated video message. In a real implementation, you would upload or link to an actual video.</p>
+                    </div>
+                </div>
+                
+                <!-- Video Controls -->
+                <div class="video-controls">
+                    <button class="video-btn btn-video-play" id="videoPlayBtn">
+                        <i class="fas fa-play"></i> Play Video
+                    </button>
+                    <button class="video-btn btn-video-pause" id="videoPauseBtn">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="video-btn btn-video-fullscreen" id="videoFullscreenBtn">
+                        <i class="fas fa-expand"></i> Fullscreen
+                    </button>
+                </div>
+                
+                <!-- Video message options -->
+                <div class="video-message-options">
+                    <button class="video-message-btn active" data-video="birthday">Birthday Wishes</button>
+                    <button class="video-message-btn" data-video="memories">Memory Montage</button>
+                    <button class="video-message-btn" data-video="friends">Friends' Messages</button>
+                </div>
+                
+                <!-- Video status -->
+                <div class="status" id="videoStatus">
+                    <p id="videoStatusText">Video ready to play</p>
+                </div>
+                
+                <!-- Upload video option -->
+                <div class="upload-section">
+                    <p style="text-align: center; margin-bottom: 10px; color: #555;">Want to add your own video?</p>
+                    <button class="upload-btn" id="uploadVideoBtn">
+                        <i class="fas fa-upload"></i> Upload Birthday Video
+                    </button>
+                    <p style="text-align: center; margin-top: 10px; font-size: 0.8rem; color: #777;">(Note: This is a demo. In a real app, you could upload videos)</p>
+                </div>
+            </div>
+            
+            <!-- Voice Section -->
+            <div class="voice-section">
+                <h2><i class="fas fa-birthday-cake"></i> Birthday Voice Wishes</h2>
+                <p>Click the buttons below to hear birthday messages for Sonia!</p>
+                
+                <!-- Voice buttons -->
+                <div class="buttons">
+                    <button class="btn btn-play" id="playBtn">
+                        <i class="fas fa-play-circle"></i> Play Birthday Wish
+                    </button>
+                    <button class="btn btn-pause" id="pauseBtn">
+                        <i class="fas fa-pause-circle"></i> Pause Voice
+                    </button>
+                    <button class="btn btn-wish" id="customBtn">
+                        <i class="fas fa-magic"></i> Special Wish
+                    </button>
+                </div>
+                
+                <!-- Voice controls -->
+                <div class="voice-controls">
+                    <h3 style="color: #8338ec; margin-bottom: 15px; text-align: center;">
+                        <i class="fas fa-sliders-h"></i> Voice Settings
+                    </h3>
+                    
+                    <div class="control-group">
+                        <div class="control-label">Speed:</div>
+                        <div class="slider-container">
+                            <span>Slow</span>
+                            <input type="range" min="0.5" max="2" step="0.1" value="1" class="slider" id="speedSlider">
+                            <span>Fast</span>
+                            <div class="slider-value" id="speedValue">1.0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="control-label">Volume:</div>
+                        <div class="slider-container">
+                            <span>Low</span>
+                            <input type="range" min="0" max="1" step="0.1" value="1" class="slider" id="volumeSlider">
+                            <span>High</span>
+                            <div class="slider-value" id="volumeValue">1.0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="control-label">Pitch:</div>
+                        <div class="slider-container">
+                            <span>Low</span>
+                            <input type="range" min="0.5" max="2" step="0.1" value="1" class="slider" id="pitchSlider">
+                            <span>High</span>
+                            <div class="slider-value" id="pitchValue">1.0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Status display -->
+                <div class="status" id="status">
+                    <p id="statusText">Voice status will appear here</p>
+                </div>
+                
+                <!-- Voice messages to choose -->
+                <div style="margin-top: 25px; text-align: left;">
+                    <p style="font-weight: bold; color: #8338ec; margin-bottom: 10px;">Choose a birthday message:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                        <button class="message-option" data-message="Happy Birthday Sonia! Wishing you a day as beautiful as you are. May all your dreams come true!">Short & Sweet</button>
+                        <button class="message-option" data-message="Dear Sonia, on your birthday, I want to remind you how special you are. You have a beautiful heart and an amazing spirit. May this year bring you endless happiness and success in everything you do. Happy Birthday!">Heartfelt</button>
+                        <button class="message-option" data-message="Happy Birthday Sonia! May your day be filled with laughter, love, cake, and wonderful surprises. You deserve the absolute best today and always. Cheers to another amazing year!">Fun & Energetic</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p>Made with ❤️ for Sonia's birthday | Click the balloons to pop them!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get HTML elements
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const customBtn = document.getElementById('customBtn');
+        const statusDiv = document.getElementById('status');
+        const statusText = document.getElementById('statusText');
+        const messageOptions = document.querySelectorAll('.message-option');
+        
+        // Get slider elements
+        const speedSlider = document.getElementById('speedSlider');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const pitchSlider = document.getElementById('pitchSlider');
+        const speedValue = document.getElementById('speedValue');
+        const volumeValue = document.getElementById('volumeValue');
+        const pitchValue = document.getElementById('pitchValue');
+        
+        // Video elements
+        const videoPlayBtn = document.getElementById('videoPlayBtn');
+        const videoPauseBtn = document.getElementById('videoPauseBtn');
+        const videoFullscreenBtn = document.getElementById('videoFullscreenBtn');
+        const videoPlaceholder = document.getElementById('videoPlaceholder');
+        const videoOverlay = document.getElementById('videoOverlay');
+        const videoStatus = document.getElementById('videoStatus');
+        const videoStatusText = document.getElementById('videoStatusText');
+        const videoMessageBtns = document.querySelectorAll('.video-message-btn');
+        const uploadVideoBtn = document.getElementById('uploadVideoBtn');
+        
+        // Default birthday message for Sonia
+        const defaultMessage = "Happy Birthday Sonia! Today is your special day, and I want to wish you all the happiness in the world. You are an amazing person with a beautiful heart. May this year bring you success, good health, and countless joyful moments. Enjoy your day to the fullest!";
+        
+        // Current message to be spoken
+        let currentMessage = defaultMessage;
+        
+        // Speech synthesis object
+        let speech = null;
+        
+        // Voice settings with default values
+        let voiceSettings = {
+            rate: 1.0,    // Speed: 0.1 to 10 (1.0 is normal)
+            volume: 1.0,  // Volume: 0 to 1
+            pitch: 1.0    // Pitch: 0 to 2 (1.0 is normal)
+        };
+        
+        // Video state
+        let isVideoPlaying = false;
+        let currentVideoType = 'birthday';
+        
+        // Video messages
+        const videoMessages = {
+            birthday: {
+                title: "Happy Birthday Sonia! 🎉",
+                message: "Wishing you a day filled with joy, laughter, and beautiful moments. May all your dreams come true!",
+                color: "linear-gradient(45deg, #ff006e, #8338ec)"
+            },
+            memories: {
+                title: "Beautiful Memories ✨",
+                message: "Celebrating all the wonderful moments we've shared. Here's to creating many more happy memories together!",
+                color: "linear-gradient(45deg, #3a86ff, #06d6a0)"
+            },
+            friends: {
+                title: "From Your Friends 👫",
+                message: "Your friends want to wish you the happiest birthday! You mean so much to all of us.",
+                color: "linear-gradient(45deg, #ffbe0b, #ff9e00)"
+            }
+        };
+        
+        // Update slider displays
+        speedValue.textContent = voiceSettings.rate;
+        volumeValue.textContent = voiceSettings.volume;
+        pitchValue.textContent = voiceSettings.pitch;
+        
+        // Update sliders when they change
+        speedSlider.addEventListener('input', function() {
+            voiceSettings.rate = parseFloat(this.value);
+            speedValue.textContent = voiceSettings.rate.toFixed(1);
+        });
+        
+        volumeSlider.addEventListener('input', function() {
+            voiceSettings.volume = parseFloat(this.value);
+            volumeValue.textContent = voiceSettings.volume.toFixed(1);
+        });
+        
+        pitchSlider.addEventListener('input', function() {
+            voiceSettings.pitch = parseFloat(this.value);
+            pitchValue.textContent = voiceSettings.pitch.toFixed(1);
+        });
+        
+        // Function to update status
+        function updateStatus(message, type) {
+            statusText.textContent = message;
+            statusDiv.className = "status " + type;
+            
+            // Auto-hide status after 5 seconds (except for speaking status)
+            if (type !== 'speaking') {
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // Function to update video status
+        function updateVideoStatus(message) {
+            videoStatusText.textContent = message;
+            videoStatus.className = "status video-status";
+            videoStatus.style.display = 'block';
+            
+            setTimeout(() => {
+                videoStatus.style.display = 'none';
+            }, 4000);
+        }
+        
+        // Function to speak text
+        function speakText(text) {
+            // Stop any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create new speech
+            speech = new SpeechSynthesisUtterance(text);
+            
+            // Apply voice settings
+            speech.rate = voiceSettings.rate;    // Speed
+            speech.volume = voiceSettings.volume; // Volume
+            speech.pitch = voiceSettings.pitch;   // Pitch
+            
+            // Try to find a pleasant voice
+            const voices = speechSynthesis.getVoices();
+            const femaleVoice = voices.find(voice => 
+                voice.name.includes('Female') || 
+                voice.name.includes('Samantha') ||
+                voice.name.includes('Google UK English Female') ||
+                voice.name.includes('Microsoft Zira')
+            );
+            
+            if (femaleVoice) {
+                speech.voice = femaleVoice;
+            }
+            
+            // Set up event listeners
+            speech.onstart = function() {
+                updateStatus(`🎤 Speaking birthday wish for Sonia... (Speed: ${voiceSettings.rate.toFixed(1)}, Volume: ${voiceSettings.volume.toFixed(1)})`, "speaking");
+            };
+            
+            speech.onend = function() {
+                updateStatus("✅ Birthday message finished!", "stopped");
+            };
+            
+            speech.onerror = function(event) {
+                updateStatus("❌ Could not play voice message.", "stopped");
+            };
+            
+            // Start speaking
+            window.speechSynthesis.speak(speech);
+        }
+        
+        // Play button - play default message
+        playBtn.addEventListener('click', function() {
+            speakText(currentMessage);
+            
+            // Button animation
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+        
+        // Pause button
+        pauseBtn.addEventListener('click', function() {
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.pause();
+                updateStatus("⏸️ Voice paused", "paused");
+                
+                // Button animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            } else {
+                updateStatus("No voice is currently playing", "stopped");
+            }
+        });
+        
+        // Resume button functionality
+        const resumeBtn = document.createElement('button');
+        resumeBtn.innerHTML = '<i class="fas fa-play"></i> Resume Voice';
+        resumeBtn.className = 'btn';
+        resumeBtn.style.backgroundColor = '#4CAF50';
+        resumeBtn.style.color = 'white';
+        resumeBtn.style.display = 'none';
+        
+        // Add resume button next to pause button
+        pauseBtn.parentNode.appendChild(resumeBtn);
+        
+        resumeBtn.addEventListener('click', function() {
+            if (window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+                updateStatus("▶️ Voice resumed", "speaking");
+                this.style.display = 'none';
+            }
+        });
+        
+        // Update resume button visibility
+        pauseBtn.addEventListener('click', function() {
+            if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+                resumeBtn.style.display = 'flex';
+            }
+        });
+        
+        // Custom wish button
+        customBtn.addEventListener('click', function() {
+            // Ask for custom message
+            const customMessage = prompt("Enter your custom birthday wish for Sonia:", currentMessage);
+            
+            if (customMessage && customMessage.trim() !== "") {
+                currentMessage = customMessage;
+                speakText(currentMessage);
+                updateStatus("🎤 Playing your custom message for Sonia...", "speaking");
+                
+                // Button animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            }
+        });
+        
+        // Message option buttons
+        messageOptions.forEach(option => {
+            // Style the message option buttons
+            option.style.cssText = `
+                padding: 10px 15px;
+                background-color: #cdb4db;
+                color: white;
+                border: none;
+                border-radius: 20px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: all 0.3s;
+            `;
+            
+            // Add hover effect
+            option.addEventListener('mouseover', function() {
+                this.style.backgroundColor = '#a2d2ff';
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            option.addEventListener('mouseout', function() {
+                this.style.backgroundColor = '#cdb4db';
+                this.style.transform = '';
+            });
+            
+            // Add click event
+            option.addEventListener('click', function() {
+                const message = this.getAttribute('data-message');
+                currentMessage = message;
+                speakText(message);
+                
+                // Highlight selected button
+                messageOptions.forEach(btn => {
+                    btn.style.backgroundColor = '#cdb4db';
+                });
+                this.style.backgroundColor = '#ff006e';
+            });
+        });
+        
+        // Video play button
+        videoPlayBtn.addEventListener('click', function() {
+            if (!isVideoPlaying) {
+                // Start video simulation
+                isVideoPlaying = true;
+                videoOverlay.classList.add('show');
+                videoPlaceholder.innerHTML = `
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                        <i class="fas fa-play-circle" style="font-size: 4rem; margin-bottom: 20px; animation: pulse 2s infinite;"></i>
+                        <h3>Now Playing: ${videoMessages[currentVideoType].title}</h3>
+                        <p>Video simulation in progress...</p>
+                    </div>
+                `;
+                videoPlaceholder.style.background = videoMessages[currentVideoType].color;
+                videoPlayBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Video';
+                updateVideoStatus("▶️ Playing birthday video message...");
+                
+                // Simulate video progress
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    if (isVideoPlaying) {
+                        progress += 1;
+                        if (progress >= 100) {
+                            clearInterval(progressInterval);
+                            videoPlayBtn.innerHTML = '<i class="fas fa-play"></i> Play Again';
+                            isVideoPlaying = false;
+                            videoOverlay.classList.remove('show');
+                            updateVideoStatus("✅ Video finished playing");
+                        }
+                    } else {
+                        clearInterval(progressInterval);
+                    }
+                }, 100);
+            } else {
+                // Pause video
+                isVideoPlaying = false;
+                videoPlayBtn.innerHTML = '<i class="fas fa-play"></i> Resume Video';
+                videoOverlay.classList.remove('show');
+                updateVideoStatus("⏸️ Video paused");
+            }
+        });
+        
+        // Video pause button
+        videoPauseBtn.addEventListener('click', function() {
+            if (isVideoPlaying) {
+                isVideoPlaying = false;
+                videoPlayBtn.innerHTML = '<i class="fas fa-play"></i> Resume Video';
+                videoOverlay.classList.remove('show');
+                updateVideoStatus("⏸️ Video paused");
+                
+                // Button animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            }
+        });
+        
+        // Video fullscreen button
+        videoFullscreenBtn.addEventListener('click', function() {
+            const videoContainer = document.querySelector('.video-container');
+            
+            if (!document.fullscreenElement) {
+                if (videoContainer.requestFullscreen) {
+                    videoContainer.requestFullscreen();
+                } else if (videoContainer.webkitRequestFullscreen) {
+                    videoContainer.webkitRequestFullscreen();
+                } else if (videoContainer.msRequestFullscreen) {
+                    videoContainer.msRequestFullscreen();
+                }
+                updateVideoStatus("🔲 Entered fullscreen mode");
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+                updateVideoStatus("🔳 Exited fullscreen mode");
+            }
+            
+            // Button animation
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+        
+        // Video message buttons
+        videoMessageBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                videoMessageBtns.forEach(b => b.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Update current video type
+                currentVideoType = this.getAttribute('data-video');
+                
+                // Update video placeholder
+                videoPlaceholder.innerHTML = `
+                    <i class="fas fa-birthday-cake"></i>
+                    <h3>${videoMessages[currentVideoType].title}</h3>
+                    <p>Click play to watch your special birthday video message</p>
+                `;
+                videoPlaceholder.style.background = videoMessages[currentVideoType].color;
+                
+                // Update overlay
+                const overlayTitle = videoOverlay.querySelector('h3');
+                const overlayMessage = videoOverlay.querySelector('p');
+                overlayTitle.textContent = videoMessages[currentVideoType].title;
+                overlayMessage.textContent = videoMessages[currentVideoType].message;
+                
+                // Reset video state
+                isVideoPlaying = false;
+                videoPlayBtn.innerHTML = '<i class="fas fa-play"></i> Play Video';
+                videoOverlay.classList.remove('show');
+                
+                updateVideoStatus(`📹 Selected: ${this.textContent} video`);
+            });
+        });
+        
+        // Upload video button
+        uploadVideoBtn.addEventListener('click', function() {
+            updateVideoStatus("📤 Video upload feature would be enabled in a real application");
+            
+            // Simulate file input click
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'video/*';
+            fileInput.style.display = 'none';
+            document.body.appendChild(fileInput);
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    const fileName = this.files[0].name;
+                    updateVideoStatus(`✅ Video "${fileName}" selected (simulated upload)`);
+                    
+                    // In a real implementation, you would handle the video upload here
+                    // For now, we'll just show a success message
+                    videoPlaceholder.innerHTML = `
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Your Video Ready!</h3>
+                        <p>Your personal video "${fileName}" is ready to play</p>
+                    `;
+                    videoPlaceholder.style.background = "linear-gradient(45deg, #06d6a0, #0cb48a)";
+                }
+            });
+            
+            fileInput.click();
+            document.body.removeChild(fileInput);
+        });
+        
+        // Balloon popping effect
+        const balloons = document.querySelectorAll('.balloon');
+        balloons.forEach(balloon => {
+            balloon.addEventListener('click', function() {
+                // Popping animation
+                this.style.transform = 'scale(2)';
+                this.style.opacity = '0';
+                
+                // Add pop sound (beep)
+                try {
+                    // Simple beep using audio context
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 600;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                } catch (e) {
+                    console.log("Audio not supported");
+                }
+                
+                // Reset balloon after animation
+                setTimeout(() => {
+                    this.style.transform = '';
+                    this.style.opacity = '1';
+                }, 1000);
+            });
+        });
+        
+        // Initialize voices when page loads
+        window.speechSynthesis.onvoiceschanged = function() {
+            console.log("Voices loaded successfully");
+            
+            // Show a welcome message after voices are loaded
+            setTimeout(() => {
+                updateStatus("✨ Ready to play birthday wishes for Sonia! Adjust speed and volume with the sliders above.", "speaking");
+                updateVideoStatus("🎥 Video section ready. Try playing a birthday video!");
+            }, 1000);
+        };
+        
+        // Add a surprise confetti effect on page load
+        window.addEventListener('load', function() {
+            // Create some simple confetti
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+        });
+        
+        // Simple confetti effect
+        function createConfetti() {
+            const colors = ['#ff006e', '#8338ec', '#3a86ff', '#ffbe0b', '#fb5607'];
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = '50%';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.zIndex = '-1';
+            document.body.appendChild(confetti);
+            
+            // Animate confetti falling
+            const animation = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: 3000 + Math.random() * 3000,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            });
+            
+            // Remove confetti after animation
+            animation.onfinish = () => confetti.remove();
+        }
+        
+        // Function to test voice with current settings
+        function testVoice() {
+            const testMessage = "Testing voice settings. Speed: " + voiceSettings.rate.toFixed(1) + ", Volume: " + voiceSettings.volume.toFixed(1) + ", Pitch: " + voiceSettings.pitch.toFixed(1);
+            const testSpeech = new SpeechSynthesisUtterance(testMessage);
+            testSpeech.rate = voiceSettings.rate;
+            testSpeech.volume = voiceSettings.volume;
+            testSpeech.pitch = voiceSettings.pitch;
+            window.speechSynthesis.speak(testSpeech);
+        }
+        
+        // Add test button (optional)
+        const testBtn = document.createElement('button');
+        testBtn.innerHTML = '<i class="fas fa-volume-up"></i> Test Voice';
+        testBtn.className = 'btn';
+        testBtn.style.backgroundColor = '#9c27b0';
+        testBtn.style.color = 'white';
+        testBtn.style.marginTop = '10px';
+        testBtn.addEventListener('click', testVoice);
+        
+        // Add test button to voice controls
+        document.querySelector('.voice-controls').appendChild(testBtn);
+    </script>
+</body>
+</html>
